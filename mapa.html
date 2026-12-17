@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#283045">
 <title>Pink Demons | Mapa</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/icone-aba-1a03df18.png">
+<link rel="apple-touch-icon" href="assets/icone-app-1cc7df45.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -184,21 +187,26 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
    HUD — menu de pausa: barra superior, trilho, painel, minimapa, atalhos
    ===================================================================== */
 :root{--pink:#ff9cc6;--pink2:#ff7fb5;--mut:rgba(255,255,255,.62);--line:rgba(255,255,255,.16);--ink:#1a2136;--navy:#131a2e;--teal:#3fe0c0;
---hud:rgba(38,46,68,.94);--sea:#47a1cb;--ease:cubic-bezier(.23,1,.32,1);--bc:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+--hud:rgba(38,46,68,.94);--bar:rgba(40,48,69,.96);--sea:#47a1cb;--ease:cubic-bezier(.23,1,.32,1);--bc:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
 font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
 body.night{--sea:#37304a;--hud:rgba(40,38,60,.95)}
+body.pink{--bar:rgba(42,35,48,.96);--sea:#8c4b71;--hud:rgba(36,31,41,.95)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--sea);color:#fff;font-size:15px;font-weight:500}
 button,input,select,textarea{font:inherit;color:inherit}
 button{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--pink);outline-offset:2px}
-.mapw{position:fixed;inset:0;z-index:1;background:var(--sea);transition:background .4s}
+.mapw{position:fixed;inset:0;z-index:1;background:var(--sea)}
 .mapw::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 420px at 100% 100%,rgba(19,26,46,.5),transparent 72%),linear-gradient(to bottom,rgba(19,26,46,.16),transparent 120px)}
 #view{position:absolute;inset:0;touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none}
 #view:active{cursor:grabbing}
 #view.draw{cursor:crosshair}#view.add{cursor:copy}
 body.v3d .mapw::before{content:"";position:absolute;inset:0 0 auto;height:34%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,color-mix(in srgb,var(--sea) 55%,#fff),transparent);opacity:.7}
 body.v3d.night .mapw::before{background:linear-gradient(to bottom,#4c4362,transparent)}
+body.v3d.pink .mapw::before{background:linear-gradient(to bottom,#a5688b,transparent)}
+/* troca de modo: a tela inteira (mapa, fundo, minimapa e barras) se funde numa animação só */
+.tema::view-transition{pointer-events:none}
+.tema::view-transition-group(root),.tema::view-transition-old(root),.tema::view-transition-new(root){animation-duration:.5s;animation-timing-function:ease-in-out}
 #stage{position:absolute;left:0;top:0;width:2048px;height:2936px;transform-origin:0 0}
 #stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #areas path{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -216,6 +224,7 @@ body.v3d.night .mapw::before{background:linear-gradient(to bottom,#4c4362,transp
 .zl{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 15px var(--bc);letter-spacing:.1em;text-transform:uppercase;color:#5d637f;-webkit-text-stroke:3px rgba(236,237,245,.85);paint-order:stroke fill;transition:opacity .25s}
 .zl.big{font-size:20px;letter-spacing:.14em}
 body.night .zl{color:#d9c8d8;-webkit-text-stroke-color:rgba(34,36,54,.85)}
+body.pink .zl{color:#f3d3e3;-webkit-text-stroke-color:rgba(27,24,30,.88)}
 
 /* ---- pinos ---- */
 .pin{position:absolute;left:0;top:0;width:24px;height:24px;margin:-31px 0 0 -12px;border:0;padding:0;background:none;pointer-events:auto;cursor:pointer;color:var(--ink);transform-origin:50% 31px;transition:transform .16s var(--ease),opacity .16s}
@@ -234,7 +243,7 @@ body.night .zl{color:#d9c8d8;-webkit-text-stroke-color:rgba(34,36,54,.85)}
 @keyframes ping{from{transform:scale(.5);opacity:1}to{transform:scale(5);opacity:0}}
 
 /* ---- barra superior ---- */
-#top{position:fixed;inset:0 0 auto;height:46px;z-index:30;display:flex;align-items:center;padding:0 20px;background:rgba(40,48,69,.96)}
+#top{position:fixed;inset:0 0 auto;height:46px;z-index:30;display:flex;align-items:center;padding:0 20px;background:var(--bar)}
 .tb{flex:1 1 0;display:flex;align-items:center;gap:20px;min-width:0}.tb.r{justify-content:flex-end;gap:6px}
 #clock{font-variant-numeric:tabular-nums;white-space:nowrap;transition:opacity .16s}
 body.panel #clock,body.panel #zoneB{opacity:0;pointer-events:none}
@@ -276,7 +285,7 @@ body.panel #rail{background:none;max-height:calc(100vh - 80px)}
 /* ---- painel lateral ---- */
 #side{position:fixed;left:0;top:0;bottom:0;z-index:24;width:388px;max-width:100vw;padding:0 14px 0 64px;display:flex;flex-direction:column;background:rgba(38,46,67,.96);will-change:transform;transform:translateX(-101%);visibility:hidden;transition:transform .2s var(--ease),visibility 0s .2s}
 body.panel #side{transform:none;visibility:visible;transition:transform .24s var(--ease)}
-body.panel #top{background:linear-gradient(to right,transparent 388px,rgba(40,48,69,.9) 388px);backdrop-filter:none;-webkit-backdrop-filter:none}
+body.panel #top{background:linear-gradient(to right,transparent 388px,var(--bar) 388px);backdrop-filter:none;-webkit-backdrop-filter:none}
 #sideT{display:flex;align-items:center;gap:8px;margin:0 0 8px -50px;height:62px;padding-top:8px;font:700 30px/1 var(--bc);letter-spacing:.01em;text-transform:uppercase}
 #sideT button{width:30px;height:30px;display:grid;place-items:center;border:0;background:rgba(255,255,255,.12);cursor:pointer;padding:0}
 #sideT button:hover{background:rgba(255,255,255,.24)}
@@ -459,16 +468,17 @@ dialog{background:rgba(27,34,53,.97);backdrop-filter:none}
 #mm{left:12px}#mmB{width:132px;height:96px}#stat{font-size:17px;right:12px}
 #zones{left:10px;right:10px;width:auto}
 #card.modal{translate:none!important;left:8px;right:8px;top:auto;bottom:8px;width:auto!important;max-height:62vh;z-index:34}
-#side{width:min(388px,100vw);top:46px}body.panel #rail{top:104px;max-height:calc(100vh - 120px)}body.panel #top{background:rgba(40,48,69,.96)}body.panel #zoneB{opacity:1;pointer-events:auto}
+#side{width:min(388px,100vw);top:46px}body.panel #rail{top:104px;max-height:calc(100vh - 120px)}body.panel #top{background:var(--bar)}body.panel #zoneB{opacity:1;pointer-events:auto}
 #card.modal>.x{display:block;position:sticky;float:right;top:8px;margin:8px 8px 0 0}#card.modal .ic-head{padding-right:34px}
 }
-@media(max-width:560px){#zoneB span:not(.svi){display:none}#zoneB i{display:none}.tabs-t{gap:12px}.tabt{font-size:16px}#themeB{display:none}}
+@media(max-width:560px){#zoneB span:not(.svi){display:none}#zoneB i{display:none}.tabs-t{gap:12px}.tabt{font-size:16px}#top{justify-content:space-between}.tb,.tb.r{flex:none}.tbb{height:44px}}
+@media(max-width:360px){#top{padding:0 6px 0 8px}.tabs-t{gap:9px}.tabt{font-size:15px}.tbb{width:30px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
 <script>try{if(sessionStorage.getItem("pd_seen"))document.documentElement.classList.add("pd-seen")}catch(e){}</script><div id="ldr"><svg viewBox="0 0 420 403" aria-label="Carregando"><defs><linearGradient id="lgr" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="420" y2="403"><stop offset="0" stop-color="#ff4fa3"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#ff69b4"/></linearGradient></defs><g class="lb"><path d="M254 336L256 349L255 373L258 377L254 379L241 379L239 377L239 365L246 358L250 342Z"/><path d="M184 341L194 341L197 338L204 336L220 336L227 338L230 341L239 340L240 346L235 349L218 342L210 341L188 349L184 346Z"/><path d="M173 313L175 314L177 323L182 328L194 330L193 339L188 339L182 336L175 329L172 321Z"/><path d="M250 312L252 319L248 330L242 336L236 339L231 339L229 337L230 330L242 328L246 324Z"/><path d="M244 304L244 311L240 321L234 327L229 328L217 325L207 325L197 328L189 327L182 318L180 312L181 304L186 314L192 319L193 307L202 309L222 309L231 307L231 319L236 316L240 311L242 304Z"/><path d="M271 305L253 332L247 344L247 350L244 357L238 362L228 365L221 363L219 359L212 354L208 356L201 364L197 365L188 363L183 360L178 354L177 345L172 334L153 306L154 304L161 302L171 311L171 325L174 331L182 339L182 346L185 350L189 351L197 349L206 344L214 343L227 349L236 351L241 348L242 338L250 331L252 327L253 311L263 301Z"/><path d="M213 302L221 300L222 306L214 307Z"/><path d="M202 301L210 301L211 306L203 307Z"/><path d="M241 294L242 297L240 306L234 314L233 298Z"/><path d="M183 294L191 298L189 314L183 304Z"/><path d="M254 293L261 300L253 308L248 304L247 318L245 322L240 326L239 325L245 315L246 300Z"/><path d="M170 292L172 296L178 300L178 312L184 324L183 326L177 318L176 304L171 308L163 300Z"/><path d="M36 271L42 277L42 372L39 379L34 379L32 381L26 375L28 374L27 283L28 274L34 273Z"/><path d="M170 277L171 274L177 274L182 270L185 280L202 286L210 295L214 295L225 284L236 282L240 278L242 270L246 274L254 275L251 283L240 293L233 296L217 299L199 298L188 295L181 291L173 283Z"/><path d="M252 283L256 276L266 286L276 290L281 290L267 286L256 275L257 273L268 268L270 277L276 285L283 288L295 288L304 285L306 287L296 297L287 302L272 303L263 299L256 292Z"/><path d="M172 283L168 292L161 299L152 303L137 302L129 298L117 286L119 285L129 288L144 287L151 282L156 268L167 273L167 276L157 286L143 290L158 286L168 276Z"/><path d="M283 258L285 262L285 273L282 284L280 285L275 281L276 263Z"/><path d="M141 258L148 263L147 269L149 281L144 285L141 282L139 274L139 262Z"/><path d="M4 254L5 399L47 400L56 398L61 394L63 389L63 262L61 258L56 254Z"/><path d="M74 253L71 256L70 255L70 280L72 296L70 298L71 312L67 315L68 333L72 339L71 398L79 400L121 400L121 383L119 380L97 380L93 377L94 335L96 333L120 333L120 313L95 313L91 308L93 306L94 275L122 274L123 257L119 254L105 255L102 253Z"/><path d="M372 252L362 259L363 289L361 302L397 353L396 374L399 376L396 380L392 381L385 378L383 379L380 377L382 373L380 372L382 370L381 360L377 361L376 359L362 359L361 390L363 391L361 393L363 398L368 400L410 400L414 398L418 392L418 346L382 295L382 275L397 273L399 278L397 282L398 290L409 292L417 291L418 258L415 254L409 252Z"/><path d="M209 240L205 244L206 268L206 246L209 242L213 241L218 246L218 269L219 244L215 240Z"/><path d="M271 219L268 233L257 243L246 244L237 238L253 232L270 218Z"/><path d="M153 219L155 218L171 232L180 236L185 236L187 238L183 242L178 244L170 244L164 241L157 234L154 228Z"/><path d="M284 211L278 218L271 237L263 245L252 249L244 249L236 245L231 238L233 237L239 243L246 246L254 246L261 243L267 238L271 231L273 222L272 216L281 210Z"/><path d="M140 211L146 211L152 216L151 222L154 233L163 243L171 246L178 246L185 243L192 237L193 238L191 242L180 249L172 249L163 246L153 237L150 226L146 218Z"/><path d="M321 170L323 172L325 183L323 203L319 212L312 221L310 213L310 224L307 237L304 242L294 251L293 262L288 269L285 255L291 246L291 237L297 226L298 215L314 198L320 185L315 195L298 210L295 216L295 224L291 233L283 222L291 212L292 208L314 189L319 179Z"/><path d="M102 170L104 172L104 176L109 188L113 193L124 200L132 208L134 214L141 222L133 233L129 225L127 212L108 194L104 185L109 197L126 215L127 226L133 237L132 244L135 251L139 255L136 269L131 263L130 251L120 242L116 235L114 226L114 213L113 219L111 220L102 206L99 195L99 180Z"/><path d="M306 161L307 193L305 194L304 163Z"/><path d="M228 159L227 158L210 172L202 175L202 177L205 179L216 172L226 163Z"/><path d="M255 154L250 153L243 155L239 153L236 163L240 162L244 157L248 159L242 179L246 178Z"/><path d="M171 153L170 155L172 158L173 176L175 178L187 178L193 176L192 173L184 175L177 175L175 173L177 162L186 162L191 160L189 158L182 158L178 160L176 156Z"/><path d="M200 80L183 89L172 104L165 106L156 114L152 122L143 120L137 116L153 97L166 88L188 80Z"/><path d="M200 78L224 78L240 81L256 87L272 98L287 116L275 122L271 121L267 113L262 108L252 104L241 89L227 81L221 80L221 98L219 103L213 107L219 105L222 100L224 83L234 87L241 92L246 98L249 105L261 110L268 118L270 123L272 143L279 157L290 167L301 170L303 176L302 196L293 204L289 201L285 188L286 186L290 186L290 182L285 175L282 176L287 180L288 183L275 188L270 193L266 203L259 210L241 221L257 214L265 208L269 203L272 195L282 187L286 200L290 207L275 210L250 231L239 235L226 234L219 228L220 222L226 217L219 222L219 231L222 234L226 235L233 245L241 250L252 251L265 246L272 239L279 221L288 235L289 244L286 250L278 258L257 271L248 272L239 265L229 266L224 270L234 268L239 272L239 276L233 281L221 284L213 293L211 293L201 283L191 281L186 278L186 270L190 268L199 270L195 266L185 265L176 272L167 271L147 259L135 245L136 234L145 221L152 239L159 246L172 251L183 250L189 247L195 238L205 231L205 222L198 217L203 220L205 228L198 234L186 235L176 232L168 227L149 210L144 208L135 209L134 206L142 187L152 195L155 203L161 210L170 216L183 221L166 211L158 203L155 195L149 188L136 183L137 180L142 176L140 175L134 181L134 186L137 186L139 188L134 202L131 204L121 195L121 172L123 170L132 168L144 158L152 142L155 120L164 109L175 105L177 99L184 91L198 83L201 84L200 91L202 101L206 106L210 107L204 102L202 91L203 81L200 80Z"/><path d="M48 34L58 34L62 36L64 34L67 37L65 50L65 69L68 88L66 98L68 104L68 99L72 99L72 108L69 109L67 107L67 113L64 111L47 111L43 106L47 100L45 38Z"/><path d="M353 33L356 45L357 63L355 79L347 104L339 119L327 136L306 158L294 167L288 163L278 152L273 139L272 125L284 121L295 115L307 106L319 94L338 66L351 34Z"/><path d="M71 32L88 70L104 93L123 111L132 117L152 126L150 142L145 153L136 163L129 167L119 159L96 135L86 121L75 100L69 80L67 66L67 51Z"/><path d="M8 1L6 3L7 108L3 110L1 116L0 136L2 145L4 143L9 150L8 152L6 151L6 239L9 240L8 241L11 246L17 245L35 247L41 246L43 244L44 245L43 243L46 240L47 236L45 219L47 185L46 160L44 157L46 156L44 152L46 147L85 147L100 144L120 164L119 193L118 194L114 191L107 179L104 162L100 168L98 175L97 196L100 208L104 216L112 226L113 235L116 242L128 255L128 262L131 270L130 286L114 281L113 282L118 292L131 303L130 323L131 326L131 324L133 324L134 328L133 330L131 328L132 334L130 343L131 398L140 400L151 398L151 337L153 335L156 340L170 395L169 392L172 392L179 363L181 362L187 366L186 398L188 400L209 400L208 360L210 358L213 358L218 363L218 388L223 397L231 400L266 400L272 398L276 393L278 385L278 307L288 304L290 308L288 385L290 400L312 400L312 335L317 345L333 400L352 402L354 326L352 265L353 257L352 255L348 256L342 254L332 254L331 317L324 302L310 256L297 253L308 241L312 244L338 245L340 243L344 244L347 242L345 240L347 237L346 207L348 205L348 199L346 196L346 193L348 191L348 181L346 176L347 145L350 133L353 130L357 129L367 130L373 135L373 138L375 140L375 208L377 227L376 231L379 241L383 244L412 245L411 243L414 241L414 245L419 245L415 243L411 236L413 232L415 234L415 237L417 234L414 220L414 125L408 113L398 105L395 106L394 103L387 98L393 84L392 81L392 84L390 85L389 81L391 77L395 79L395 70L400 64L408 33L411 29L411 25L408 23L410 19L412 23L417 2L414 5L408 5L407 4L411 1L380 1L376 8L376 13L374 15L370 28L370 35L368 35L365 44L366 47L364 48L361 56L363 60L359 63L358 44L354 28L352 27L350 32L348 32L348 6L343 3L346 2L339 1L338 2L343 3L331 4L330 3L332 2L328 1L307 1L309 4L307 7L308 12L306 34L307 69L309 70L308 73L310 76L308 78L308 86L310 92L307 92L307 103L292 114L290 50L292 39L290 22L291 9L289 4L282 5L280 3L276 4L272 2L253 3L254 10L252 11L252 23L254 35L254 82L250 83L242 80L240 77L216 5L213 3L208 4L207 2L189 2L186 5L184 2L180 3L178 5L180 58L179 80L164 87L162 71L163 31L160 28L160 17L162 12L159 3L157 1L125 2L123 5L122 15L122 102L125 107L124 109L106 91L107 18L106 11L102 5L95 2L84 3L79 1L77 3L67 1Z"/></g><g class="lr"><path pathLength="1" d="M254 336L256 349L255 373L258 377L254 379L241 379L239 377L239 365L246 358L250 342Z"/><path pathLength="1" d="M184 341L194 341L197 338L204 336L220 336L227 338L230 341L239 340L240 346L235 349L218 342L210 341L188 349L184 346Z"/><path pathLength="1" d="M173 313L175 314L177 323L182 328L194 330L193 339L188 339L182 336L175 329L172 321Z"/><path pathLength="1" d="M250 312L252 319L248 330L242 336L236 339L231 339L229 337L230 330L242 328L246 324Z"/><path pathLength="1" d="M244 304L244 311L240 321L234 327L229 328L217 325L207 325L197 328L189 327L182 318L180 312L181 304L186 314L192 319L193 307L202 309L222 309L231 307L231 319L236 316L240 311L242 304Z"/><path pathLength="1" d="M271 305L253 332L247 344L247 350L244 357L238 362L228 365L221 363L219 359L212 354L208 356L201 364L197 365L188 363L183 360L178 354L177 345L172 334L153 306L154 304L161 302L171 311L171 325L174 331L182 339L182 346L185 350L189 351L197 349L206 344L214 343L227 349L236 351L241 348L242 338L250 331L252 327L253 311L263 301Z"/><path pathLength="1" d="M213 302L221 300L222 306L214 307Z"/><path pathLength="1" d="M202 301L210 301L211 306L203 307Z"/><path pathLength="1" d="M241 294L242 297L240 306L234 314L233 298Z"/><path pathLength="1" d="M183 294L191 298L189 314L183 304Z"/><path pathLength="1" d="M254 293L261 300L253 308L248 304L247 318L245 322L240 326L239 325L245 315L246 300Z"/><path pathLength="1" d="M170 292L172 296L178 300L178 312L184 324L183 326L177 318L176 304L171 308L163 300Z"/><path pathLength="1" d="M36 271L42 277L42 372L39 379L34 379L32 381L26 375L28 374L27 283L28 274L34 273Z"/><path pathLength="1" d="M170 277L171 274L177 274L182 270L185 280L202 286L210 295L214 295L225 284L236 282L240 278L242 270L246 274L254 275L251 283L240 293L233 296L217 299L199 298L188 295L181 291L173 283Z"/><path pathLength="1" d="M252 283L256 276L266 286L276 290L281 290L267 286L256 275L257 273L268 268L270 277L276 285L283 288L295 288L304 285L306 287L296 297L287 302L272 303L263 299L256 292Z"/><path pathLength="1" d="M172 283L168 292L161 299L152 303L137 302L129 298L117 286L119 285L129 288L144 287L151 282L156 268L167 273L167 276L157 286L143 290L158 286L168 276Z"/><path pathLength="1" d="M283 258L285 262L285 273L282 284L280 285L275 281L276 263Z"/><path pathLength="1" d="M141 258L148 263L147 269L149 281L144 285L141 282L139 274L139 262Z"/><path pathLength="1" d="M4 254L5 399L47 400L56 398L61 394L63 389L63 262L61 258L56 254Z"/><path pathLength="1" d="M74 253L71 256L70 255L70 280L72 296L70 298L71 312L67 315L68 333L72 339L71 398L79 400L121 400L121 383L119 380L97 380L93 377L94 335L96 333L120 333L120 313L95 313L91 308L93 306L94 275L122 274L123 257L119 254L105 255L102 253Z"/><path pathLength="1" d="M372 252L362 259L363 289L361 302L397 353L396 374L399 376L396 380L392 381L385 378L383 379L380 377L382 373L380 372L382 370L381 360L377 361L376 359L362 359L361 390L363 391L361 393L363 398L368 400L410 400L414 398L418 392L418 346L382 295L382 275L397 273L399 278L397 282L398 290L409 292L417 291L418 258L415 254L409 252Z"/><path pathLength="1" d="M209 240L205 244L206 268L206 246L209 242L213 241L218 246L218 269L219 244L215 240Z"/><path pathLength="1" d="M271 219L268 233L257 243L246 244L237 238L253 232L270 218Z"/><path pathLength="1" d="M153 219L155 218L171 232L180 236L185 236L187 238L183 242L178 244L170 244L164 241L157 234L154 228Z"/><path pathLength="1" d="M284 211L278 218L271 237L263 245L252 249L244 249L236 245L231 238L233 237L239 243L246 246L254 246L261 243L267 238L271 231L273 222L272 216L281 210Z"/><path pathLength="1" d="M140 211L146 211L152 216L151 222L154 233L163 243L171 246L178 246L185 243L192 237L193 238L191 242L180 249L172 249L163 246L153 237L150 226L146 218Z"/><path pathLength="1" d="M321 170L323 172L325 183L323 203L319 212L312 221L310 213L310 224L307 237L304 242L294 251L293 262L288 269L285 255L291 246L291 237L297 226L298 215L314 198L320 185L315 195L298 210L295 216L295 224L291 233L283 222L291 212L292 208L314 189L319 179Z"/><path pathLength="1" d="M102 170L104 172L104 176L109 188L113 193L124 200L132 208L134 214L141 222L133 233L129 225L127 212L108 194L104 185L109 197L126 215L127 226L133 237L132 244L135 251L139 255L136 269L131 263L130 251L120 242L116 235L114 226L114 213L113 219L111 220L102 206L99 195L99 180Z"/><path pathLength="1" d="M306 161L307 193L305 194L304 163Z"/><path pathLength="1" d="M228 159L227 158L210 172L202 175L202 177L205 179L216 172L226 163Z"/><path pathLength="1" d="M255 154L250 153L243 155L239 153L236 163L240 162L244 157L248 159L242 179L246 178Z"/><path pathLength="1" d="M171 153L170 155L172 158L173 176L175 178L187 178L193 176L192 173L184 175L177 175L175 173L177 162L186 162L191 160L189 158L182 158L178 160L176 156Z"/><path pathLength="1" d="M200 80L183 89L172 104L165 106L156 114L152 122L143 120L137 116L153 97L166 88L188 80Z"/><path pathLength="1" d="M200 78L224 78L240 81L256 87L272 98L287 116L275 122L271 121L267 113L262 108L252 104L241 89L227 81L221 80L221 98L219 103L213 107L219 105L222 100L224 83L234 87L241 92L246 98L249 105L261 110L268 118L270 123L272 143L279 157L290 167L301 170L303 176L302 196L293 204L289 201L285 188L286 186L290 186L290 182L285 175L282 176L287 180L288 183L275 188L270 193L266 203L259 210L241 221L257 214L265 208L269 203L272 195L282 187L286 200L290 207L275 210L250 231L239 235L226 234L219 228L220 222L226 217L219 222L219 231L222 234L226 235L233 245L241 250L252 251L265 246L272 239L279 221L288 235L289 244L286 250L278 258L257 271L248 272L239 265L229 266L224 270L234 268L239 272L239 276L233 281L221 284L213 293L211 293L201 283L191 281L186 278L186 270L190 268L199 270L195 266L185 265L176 272L167 271L147 259L135 245L136 234L145 221L152 239L159 246L172 251L183 250L189 247L195 238L205 231L205 222L198 217L203 220L205 228L198 234L186 235L176 232L168 227L149 210L144 208L135 209L134 206L142 187L152 195L155 203L161 210L170 216L183 221L166 211L158 203L155 195L149 188L136 183L137 180L142 176L140 175L134 181L134 186L137 186L139 188L134 202L131 204L121 195L121 172L123 170L132 168L144 158L152 142L155 120L164 109L175 105L177 99L184 91L198 83L201 84L200 91L202 101L206 106L210 107L204 102L202 91L203 81L200 80Z"/><path pathLength="1" d="M48 34L58 34L62 36L64 34L67 37L65 50L65 69L68 88L66 98L68 104L68 99L72 99L72 108L69 109L67 107L67 113L64 111L47 111L43 106L47 100L45 38Z"/><path pathLength="1" d="M353 33L356 45L357 63L355 79L347 104L339 119L327 136L306 158L294 167L288 163L278 152L273 139L272 125L284 121L295 115L307 106L319 94L338 66L351 34Z"/><path pathLength="1" d="M71 32L88 70L104 93L123 111L132 117L152 126L150 142L145 153L136 163L129 167L119 159L96 135L86 121L75 100L69 80L67 66L67 51Z"/><path pathLength="1" d="M8 1L6 3L7 108L3 110L1 116L0 136L2 145L4 143L9 150L8 152L6 151L6 239L9 240L8 241L11 246L17 245L35 247L41 246L43 244L44 245L43 243L46 240L47 236L45 219L47 185L46 160L44 157L46 156L44 152L46 147L85 147L100 144L120 164L119 193L118 194L114 191L107 179L104 162L100 168L98 175L97 196L100 208L104 216L112 226L113 235L116 242L128 255L128 262L131 270L130 286L114 281L113 282L118 292L131 303L130 323L131 326L131 324L133 324L134 328L133 330L131 328L132 334L130 343L131 398L140 400L151 398L151 337L153 335L156 340L170 395L169 392L172 392L179 363L181 362L187 366L186 398L188 400L209 400L208 360L210 358L213 358L218 363L218 388L223 397L231 400L266 400L272 398L276 393L278 385L278 307L288 304L290 308L288 385L290 400L312 400L312 335L317 345L333 400L352 402L354 326L352 265L353 257L352 255L348 256L342 254L332 254L331 317L324 302L310 256L297 253L308 241L312 244L338 245L340 243L344 244L347 242L345 240L347 237L346 207L348 205L348 199L346 196L346 193L348 191L348 181L346 176L347 145L350 133L353 130L357 129L367 130L373 135L373 138L375 140L375 208L377 227L376 231L379 241L383 244L412 245L411 243L414 241L414 245L419 245L415 243L411 236L413 232L415 234L415 237L417 234L414 220L414 125L408 113L398 105L395 106L394 103L387 98L393 84L392 81L392 84L390 85L389 81L391 77L395 79L395 70L400 64L408 33L411 29L411 25L408 23L410 19L412 23L417 2L414 5L408 5L407 4L411 1L380 1L376 8L376 13L374 15L370 28L370 35L368 35L365 44L366 47L364 48L361 56L363 60L359 63L358 44L354 28L352 27L350 32L348 32L348 6L343 3L346 2L339 1L338 2L343 3L331 4L330 3L332 2L328 1L307 1L309 4L307 7L308 12L306 34L307 69L309 70L308 73L310 76L308 78L308 86L310 92L307 92L307 103L292 114L290 50L292 39L290 22L291 9L289 4L282 5L280 3L276 4L272 2L253 3L254 10L252 11L252 23L254 35L254 82L250 83L242 80L240 77L216 5L213 3L208 4L207 2L189 2L186 5L184 2L180 3L178 5L180 58L179 80L164 87L162 71L163 31L160 28L160 17L162 12L159 3L157 1L125 2L123 5L122 15L122 102L125 107L124 109L106 91L107 18L106 11L102 5L95 2L84 3L79 1L77 3L67 1Z"/></g></svg></div>
-<script>try{new Image().src=localStorage.getItem("pd_night")==="true"?"assets/mapa-noite-d7ba8346.webp":"assets/mapa-dia-ef2f0df9.webp"}catch(e){}try{if(sessionStorage.getItem("pd_go")){sessionStorage.removeItem("pd_go");document.documentElement.classList.add("pd-go");if(localStorage.getItem("pd_night")==="true")document.body.classList.add("night");document.body.insertAdjacentHTML("beforeend",'<div id="cover"></div>')}}catch(e){}</script>
+<script>try{var pdT={'true':"night",'"pink"':"pink"}[localStorage.getItem("pd_night")]||"day";new Image().src={day: "assets/mapa-claro-a95414a3.webp", night: "assets/mapa-noite-dacbaac6.webp", pink: "assets/mapa-pink-86c85753.webp"}[pdT];if(sessionStorage.getItem("pd_go")){sessionStorage.removeItem("pd_go");document.documentElement.classList.add("pd-go");if(pdT!=="day")document.body.classList.add("night");if(pdT==="pink")document.body.classList.add("pink");document.body.insertAdjacentHTML("beforeend",'<div id="cover"></div>')}}catch(e){}</script>
 <div class="mapw" id="mapw">
   <div id="view">
     <div id="tiles" role="img" aria-label="Mapa da cidade Travessia"></div>
@@ -812,7 +822,8 @@ const mixHex = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice
 const water = (a, b) => Array.from({length: 11}, (_, i) => mixHex(a, b, i / 10));
 const PAL = {
   day: {bg: "#47a1cb", c: [...water("#47a1cb", "#74bddb"), "#c5c7d8", "#b3b6cb", "#b3b6cb", "#a9adc4", "#dcdde8", "#e6e7ef", "#fbfbfd", "#efdfb0", "#f3e3b4"]},
-  night: {bg: "#37304a", c: [...water("#37304a", "#86627f"), "#282c40", "#33384f", "#33384f", "#3b405a", "#686d8a", "#757a97", "#969bb5", "#7d6577", "#b795a6"]}
+  night: {bg: "#37304a", c: [...water("#37304a", "#86627f"), "#282c40", "#33384f", "#33384f", "#3b405a", "#686d8a", "#757a97", "#969bb5", "#7d6577", "#b795a6"]},
+  pink: {bg: "#8c4b71", c: [...water("#8c4b71", "#dba3c2"), "#1f1d22", "#34313a", "#34313a", "#403c47", "#6d6874", "#7f7a87", "#a6a1ae", "#6b5563", "#d7a6bf"]}
 };
 // esta função também roda dentro do worker: não pode usar nada de fora
 function paintTile(g, D, pal, L, ox, oy, w, h) {
@@ -871,12 +882,17 @@ function paintJob(pal, L, ox, oy, w, h, done) {
   setTimeout(() => { const c = document.createElement("canvas"); c.width = w; c.height = h; paintTile(c.getContext("2d", {alpha: false}), polys, pal, L, ox, oy, w, h); done(c); }, 0);
 }
 // mapa inteiro em baixa resolução: fica sempre por baixo (nunca aparece buraco) e alimenta o minimapa
-const BASE_IMG = {day: "assets/mapa-dia-ef2f0df9.webp", night: "assets/mapa-noite-d7ba8346.webp"};
+const BASE_IMG = {day: "assets/mapa-claro-a95414a3.webp", night: "assets/mapa-noite-dacbaac6.webp", pink: "assets/mapa-pink-86c85753.webp"}, baseP = {};
+// carrega (uma vez) a imagem leve de um modo
+function loadBase(m) {
+  return baseP[m] = baseP[m] || new Promise(ok => {
+    const draw = b => { if (b) { const c = el("canvas", {class: "base", width: BASE_W, height: BASE_H}); c.getContext("2d").drawImage(b, 0, 0, BASE_W, BASE_H); if (b.close) b.close(); bases[m] = c; } else delete baseP[m]; ok(); };
+    const i = new Image(); i.onload = () => draw(i); i.onerror = () => { if (mapReady) paintJob(PAL[m], BASE_W / W, 0, 0, BASE_W, BASE_H, draw); else draw(); }; i.src = BASE_IMG[m];
+  });
+}
 function showBase() {
-  const m = mapMode, put = c => { if (mapMode !== m) return; const o = tilesBox.querySelector(".base"); if (o !== c) { if (o) o.remove(); tilesBox.prepend(c); } mini = c; mmDirty(); apply(); uncover(); };
-  if (bases[m]) { put(bases[m]); return; }
-  const draw = b => { if (!b) return; const c = el("canvas", {class: "base", width: BASE_W, height: BASE_H}); c.getContext("2d").drawImage(b, 0, 0, BASE_W, BASE_H); if (b.close) b.close(); bases[m] = bases[m] || c; put(bases[m]); };
-  const i = new Image(); i.onload = () => draw(i); i.onerror = () => { if (mapReady) paintJob(PAL[m], BASE_W / W, 0, 0, BASE_W, BASE_H, draw); }; i.src = BASE_IMG[m];
+  const m = mapMode, c = bases[m]; if (!c) { loadBase(m).then(() => { if (mapMode === m && bases[m]) showBase(); }); return; }
+  const o = tilesBox.querySelector(".base"); if (o !== c) { if (o) o.remove(); tilesBox.prepend(c); } mini = c; mmDirty(); apply(); uncover();
 }
 function layer(z) {
   let d = layers.get(z); if (!d) { d = el("div", {class: "lv", style: "z-index:" + (z + 5)}); layers.set(z, d); tilesBox.append(d); } return d;
@@ -929,16 +945,20 @@ let mini = null, dRaf = 0, pinDirty = true, pinS = 0, pinX = 0, pinY = 0, pin3 =
 function apply() { if (!dRaf) dRaf = requestAnimationFrame(draw); }
 /* ---------- o mapa é o próprio SVG: fica por cima de tudo e o navegador o desenha na resolução da tela.
    Durante o zoom ele só é esticado; o redesenho acontece quando o movimento para. Por baixo ficam os blocos e a imagem leve. ---------- */
-const SVG_SRC = {day: "assets/mapa-claro-f6696a73.svg", night: "assets/mapa-noite-0f3c8813.svg"}, svgs = {};
+const SVG_SRC = {day: "assets/mapa-claro-85ee9f86.svg", night: "assets/mapa-noite-295c8c30.svg", pink: "assets/mapa-pink-6453b78a.svg"}, svgs = {}, svgP = {};
 let svgK = 0, svgT = null, svgLast = 0, svgFree = null;
+// carrega (uma vez) o SVG de um modo; fica escondido até ser o modo da tela
+function loadSvg(m) {
+  return svgP[m] = svgP[m] || new Promise(ok => {
+    const i = new Image(); i.className = "svgm"; i.alt = ""; i.draggable = false; i.hidden = true;
+    i.onload = () => { i.ok = true; svgs[m] = i; tilesBox.append(i); ok(); };
+    i.onerror = () => { delete svgP[m]; setTimeout(() => { if (mapMode === m && !svgs[m]) showSvg(); }, 3000); ok(); };
+    i.src = SVG_SRC[m];
+  });
+}
 function showSvg() {
   const m = mapMode; for (const k in svgs) svgs[k].hidden = k !== m;
-  if (!svgs[m]) {
-    const i = new Image(); i.className = "svgm"; i.alt = ""; i.draggable = false; svgs[m] = i; i.hidden = true;
-    i.onload = () => { i.ok = true; i.hidden = mapMode !== m; tilesBox.append(i); svgSize(); uncover(); };
-    i.onerror = () => { delete svgs[m]; setTimeout(() => { if (mapMode === m && !svgs[m]) showSvg(); }, 3000); };
-    i.src = SVG_SRC[m];
-  } else svgSize();
+  if (svgs[m]) svgSize(); else loadSvg(m).then(() => { if (mapMode === m && svgs[m]) { showSvg(); uncover(); } });
 }
 const svgWant = () => s * (M3 ? 1.4 : 1); // no 3D a parte da frente aparece ampliada
 function svgSize() { clearTimeout(svgT); svgT = null; const i = svgs[mapMode]; if (!i || !i.ok) return; svgK = svgWant(); i.style.width = W * svgK + "px"; i.style.height = H * svgK + "px"; laySvg(); if (!M3) { clearTimeout(svgFree); i.style.willChange = "auto"; } }
@@ -1175,9 +1195,9 @@ function drawMini() {
   visible().forEach(p => { g.fillStyle = tagCor(p); g.strokeStyle = "#131a2e"; g.lineWidth = 1; g.beginPath(); g.arc(X(p.x), Y(p.y), mmBig ? 3.2 : 2.2, 0, 7); g.fill(); g.stroke(); });
   // o que a tela principal está mostrando
   const cor = [[0, v3d ? vh * .12 : 0], [vw, v3d ? vh * .12 : 0], [vw, vh], [0, vh]].map(q => { const u = unproj(...q); return [X((u.x - tx) / s), Y((u.y - ty) / s)]; });
-  g.beginPath(); cor.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.closePath(); g.fillStyle = "rgba(255,255,255,.14)"; g.fill(); g.strokeStyle = "#ff9cc6"; g.lineWidth = 2; g.stroke();
+  g.beginPath(); cor.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.closePath(); g.fillStyle = night ? "rgba(255,255,255,.05)" : "rgba(255,255,255,.14)"; g.fill(); g.strokeStyle = "#ff9cc6"; g.lineWidth = 2; g.stroke();
   g.font = '600 13px "Barlow Condensed",sans-serif'; g.textAlign = "center"; g.lineJoin = "round";
-  ZONES.forEach(z => { if (!z.big && !mmBig) return; g.strokeStyle = night ? "#282c40" : "rgba(19,26,46,.75)"; g.lineWidth = 3; g.fillStyle = "#fff"; g.strokeText(z.nome.toUpperCase(), X(z.x), Y(z.y)); g.fillText(z.nome.toUpperCase(), X(z.x), Y(z.y)); });
+  ZONES.forEach(z => { if (!z.big && !mmBig) return; g.strokeStyle = night ? mapMode === "pink" ? "#1f1d22" : "#282c40" : "rgba(19,26,46,.75)"; g.lineWidth = 3; g.fillStyle = "#fff"; g.strokeText(z.nome.toUpperCase(), X(z.x), Y(z.y)); g.fillText(z.nome.toUpperCase(), X(z.x), Y(z.y)); });
   // o N percorre a moldura conforme a rotação
   const a = (rot - 90) * Math.PI / 180, c = Math.cos(a), n = Math.sin(a), m = Math.min(Math.abs(w / 2 / (c || 1e-9)), Math.abs(h / 2 / (n || 1e-9)));
   $("#mmN").style.transform = `translate(${w / 2 + c * m}px,${h / 2 + n * m}px)`;
@@ -1245,8 +1265,31 @@ $("#searchT").onclick = () => { setGuide(false); openPan({k: "search"}); };
 function setTab() { const g = $("#guide").classList.contains("show"), q = pan && pan.k === "search"; $("#guideT").classList.toggle("on", g); $("#searchT").classList.toggle("on", !g && !!q); $("#mapT").classList.toggle("on", !g && !q); }
 
 /* ---------- cores do mapa ---------- */
-function setTheme(night) { mapMode = night ? "night" : "day"; document.body.classList.toggle("night", night); showBase(); showSvg(); apply(); $("#themeB").replaceChildren(svgI(night ? "sun" : "moon", 18)); $("#themeB").title = (night ? "Versão clara" : "Versão noturna") + " (C)"; ls.set("pd_night", night); }
-const togTheme = () => { snd.fx("view"); setTheme(!document.body.classList.contains("night")); };
+/* ---------- modos: claro → noturno → pink ---------- */
+const MODES = {day: ["Versão clara", "sun"], night: ["Versão noturna", "moon"], pink: ["Versão pink", "heart"]}, MODE_K = Object.keys(MODES);
+const modeAfter = m => MODE_K[(MODE_K.indexOf(m) + 1) % MODE_K.length];
+let modeWant = "day", modeVT = null;
+function setTheme(m) {
+  mapMode = modeWant = m; const b = document.body.classList, n = modeAfter(m); b.toggle("night", m !== "day"); b.toggle("pink", m === "pink");
+  showBase(); showSvg(); draw(); $("#themeB").replaceChildren(svgI(MODES[n][1], 18)); $("#themeB").title = MODES[n][0] + " (C)";
+  ls.set("pd_night", m === "pink" ? "pink" : m === "night");
+}
+const modeLoad = m => Promise.all([loadBase(m), loadSvg(m)]);
+// só troca quando tudo do novo modo já está na memória; aí mapa, fundo e minimapa mudam juntos
+async function fadeTheme(m) {
+  modeWant = m; await Promise.race([modeLoad(m), new Promise(r => setTimeout(r, 5000))]);
+  if (modeVT) await modeVT.catch(() => {});
+  if (modeWant !== m || mapMode === m) return;
+  if (!document.startViewTransition || document.hidden) setTheme(m);
+  else {
+    const h = document.documentElement; h.classList.add("tema"); const v = document.startViewTransition(() => setTheme(m)); v.ready.catch(() => {});
+    modeVT = v.finished; try { await v.finished; } catch (e) {} modeVT = null; h.classList.remove("tema");
+  }
+  modeAhead();
+}
+// deixa o próximo modo pronto com calma, para a troca ser na hora
+function modeAhead() { if (navigator.connection && navigator.connection.saveData) return; clearTimeout(modeAhead.t); modeAhead.t = setTimeout(() => (window.requestIdleCallback || setTimeout)(() => modeLoad(modeAfter(modeWant))), 2500); }
+const togTheme = () => { snd.fx("view"); fadeTheme(modeAfter(modeWant)); };
 
 /* ---------- teclado ---------- */
 const typing = () => /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
@@ -2384,7 +2427,7 @@ addEventListener("keydown", e => {
   }
 }, true);
 [["wholeB", "grid", "Mapa inteiro (H)", whole], ["btnEdit", "pencil", "Editar mapa"], ["themeB", "moon", "", togTheme], ["sndB", "vol", "", () => snd.sound()], ["musB", "disc", "", () => snd.music()]].forEach(([id, ic, t, fn]) => { const b = $("#" + id); b.append(svgI(ic, 18)); if (t) b.title = t; if (fn) b.onclick = fn; });
-snd.paint(); setTheme(ls.get("pd_night", false)); renderPrompts();
+snd.paint(); { const v = ls.get("pd_night", false); setTheme(v === "pink" ? "pink" : v ? "night" : "day"); } addEventListener("load", modeAhead); $("#themeB").addEventListener("pointerenter", () => modeLoad(modeAfter(modeWant))); renderPrompts();
 const clock = () => { $("#clock").textContent = new Date().toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"}); }; clock(); setInterval(clock, 5000);
 if (view.clientWidth && !fitted) { fitted = true; fit(); }
 // volta para o início: escurece rápido e já adianta a página

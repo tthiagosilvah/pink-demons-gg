@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07050c">
 <title>Pink Demons | Início</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/icone-aba-1a03df18.png">
+<link rel="apple-touch-icon" href="assets/icone-app-1cc7df45.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -236,12 +239,15 @@ $("#tgAll").onclick = () => {
   all = !all; car.classList.toggle("all", all); $("#tgAll").textContent = all ? "Recolher" : "Ver todos";
   if (all) { track.style.transform = ""; off = 0; } renderCards();
 };
+// modo escolhido no mapa: claro, noturno ou pink
+const MAPA = {"day": ["#47a1cb", "assets/mapa-claro-85ee9f86.svg", "assets/mapa-claro-a95414a3.webp"], "night": ["#37304a", "assets/mapa-noite-295c8c30.svg", "assets/mapa-noite-dacbaac6.webp"], "pink": ["#8c4b71", "assets/mapa-pink-6453b78a.svg", "assets/mapa-pink-86c85753.webp"]};
+const modo = () => { let v = null; try { v = localStorage.getItem("pd_night"); } catch (e) {} return MAPA[v === '"pink"' ? "pink" : v === "true" ? "night" : "day"]; };
 /* ---------- passagem suave para o mapa: a cor do mar cresce a partir do clique e o mapa aparece por baixo dela ---------- */
 const leave = el("div", {id: "leave"}); document.body.append(leave); let leaving = false;
 function goMap(url, x, y, wait = 0) {
   if (leaving) return; leaving = true;
-  let night = false; try { night = localStorage.getItem("pd_night") === "true"; sessionStorage.setItem("pd_go", "1"); } catch (e) {}
-  leave.style.background = night ? "#37304a" : "#47a1cb"; leave.style.setProperty("--lx", x + "px"); leave.style.setProperty("--ly", y + "px");
+  try { sessionStorage.setItem("pd_go", "1"); } catch (e) {}
+  leave.style.background = modo()[0]; leave.style.setProperty("--lx", x + "px"); leave.style.setProperty("--ly", y + "px");
   setTimeout(() => { void leave.offsetWidth; leave.classList.add("on"); }, wait);
   setTimeout(() => { location.href = url; }, wait + 280);
 }
@@ -252,8 +258,8 @@ document.addEventListener("click", e => {
 addEventListener("pageshow", e => { if (e.persisted) { leaving = false; leave.classList.remove("on"); $("#mini").classList.remove("go"); document.querySelectorAll("#nav .ni").forEach((x, i) => x.classList.toggle("on", !i)); } });
 // página do mapa e imagem leve: baixadas com calma depois que o início terminou. Os detalhes do mapa, só para quem vai abrir
 const ahead = (...l) => l.forEach(h => document.head.append(el("link", {rel: "prefetch", href: h})));
-addEventListener("load", () => setTimeout(() => { let n = false; try { n = localStorage.getItem("pd_night") === "true"; } catch (e) {} if (!(navigator.connection && navigator.connection.saveData)) ahead("mapa.html", n ? "assets/mapa-noite-d7ba8346.webp" : "assets/mapa-dia-ef2f0df9.webp"); }, 800));
-let early = false; const warm = e => { if (early || !e.target.closest || !e.target.closest('a[href^="mapa.html"],#mini')) return; early = true; let n = false; try { n = localStorage.getItem("pd_night") === "true"; } catch (x) {} ahead(n ? "assets/mapa-noite-0f3c8813.svg" : "assets/mapa-claro-f6696a73.svg"); };
+addEventListener("load", () => setTimeout(() => { if (!(navigator.connection && navigator.connection.saveData)) ahead("mapa.html", modo()[2]); }, 800));
+let early = false; const warm = e => { if (early || !e.target.closest || !e.target.closest('a[href^="mapa.html"],#mini')) return; early = true; ahead(modo()[1]); };
 ["pointerover", "touchstart", "focusin"].forEach(t => document.addEventListener(t, warm, {passive: true}));
 
 /* ---------- minimapa (clique leva ao mapa com zoom) ---------- */
