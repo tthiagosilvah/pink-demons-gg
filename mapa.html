@@ -246,7 +246,8 @@ body.pink .zl{color:#f3d3e3;-webkit-text-stroke-color:rgba(27,24,30,.88)}
 #top{position:fixed;inset:0 0 auto;height:46px;z-index:30;display:flex;align-items:center;padding:0 20px;background:var(--bar)}
 .tb{flex:1 1 0;display:flex;align-items:center;gap:20px;min-width:0}.tb.r{justify-content:flex-end;gap:6px}
 #clock{font-variant-numeric:tabular-nums;white-space:nowrap;transition:opacity .16s}
-body.panel #clock,body.panel #zoneB{opacity:0;pointer-events:none}
+body.panel #clock,body.panel #zoneB,body.panel #homeB{opacity:0;pointer-events:none}
+#homeB{flex:none;margin-right:-12px;margin-left:-6px;transition:background .14s,transform .12s var(--ease),opacity .16s}#homeB:hover{background:rgba(255,255,255,.14)}
 #zoneB{height:30px;display:flex;align-items:center;gap:7px;padding:0 10px 0 8px;border:0;border-radius:4px;cursor:pointer;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font:600 16px/1 var(--bc);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:background .14s,transform .12s var(--ease),opacity .16s}
 #zoneB .svi{color:var(--teal)}#zoneB:hover{background:rgba(255,255,255,.16)}
 #zoneB i{width:0;height:0;border:4px solid transparent;border-top:5px solid #fff;border-bottom:0;opacity:.8;transition:transform .18s var(--ease)}
@@ -463,12 +464,12 @@ dialog{background:rgba(27,34,53,.97);backdrop-filter:none}
 
 @media(min-width:1100px){#tools{left:276px;right:432px;transform:none;width:auto;max-width:none}}
 @media(max-width:900px){#tools{bottom:130px}
-#clock{display:none}.tb{gap:8px}.tabs-t{gap:16px}.tabt{font-size:17px}#top{padding:0 10px}.tb.r{gap:0}#wholeB,#guideT{display:none}
+#clock{display:none}.tb{gap:8px}#homeB{margin:0 -2px 0 -6px}.tabs-t{gap:16px}.tabt{font-size:17px}#top{padding:0 10px}.tb.r{gap:0}#wholeB,#guideT{display:none}
 #prompts .pr:not(#p3d):not(#pBack){display:none}#prompts{bottom:24px;right:12px}
 #mm{left:12px}#mmB{width:132px;height:96px}#stat{font-size:17px;right:12px}
 #zones{left:10px;right:10px;width:auto}
 #card.modal{translate:none!important;left:8px;right:8px;top:auto;bottom:8px;width:auto!important;max-height:62vh;z-index:34}
-#side{width:min(388px,100vw);top:46px}body.panel #rail{top:104px;max-height:calc(100vh - 120px)}body.panel #top{background:var(--bar)}body.panel #zoneB{opacity:1;pointer-events:auto}
+#side{width:min(388px,100vw);top:46px}body.panel #rail{top:104px;max-height:calc(100vh - 120px)}body.panel #top{background:var(--bar)}body.panel #zoneB,body.panel #homeB{opacity:1;pointer-events:auto}
 #card.modal>.x{display:block;position:sticky;float:right;top:8px;margin:8px 8px 0 0}#card.modal .ic-head{padding-right:34px}
 }
 @media(max-width:560px){#zoneB span:not(.svi){display:none}#zoneB i{display:none}.tabs-t{gap:12px}.tabt{font-size:16px}#top{justify-content:space-between}.tb,.tb.r{flex:none}.tbb{height:44px}}
@@ -489,8 +490,8 @@ dialog{background:rgba(27,34,53,.97);backdrop-filter:none}
 <div id="cur" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M10.5 3.6a15 15 0 0 1 13 0M30.4 10.5a15 15 0 0 1 0 13M23.5 30.4a15 15 0 0 1-13 0M3.6 23.5a15 15 0 0 1 0-13"/></svg></div>
 
 <header id="top">
-  <div class="tb"><time id="clock"></time><button id="zoneB" aria-expanded="false" title="Viajar para outra região (V)"></button></div>
-  <nav class="tabs-t" aria-label="Seções"><a class="tabt" href="index.html">Início</a><button class="tabt on" id="mapT">Mapa</button><button class="tabt" id="searchT">Busca</button><button class="tabt" id="guideT">Guia</button></nav>
+  <div class="tb"><time id="clock"></time><a id="homeB" class="tbb" href="index.html" aria-label="Início"></a><button id="zoneB" aria-expanded="false" title="Viajar para outra região (V)"></button></div>
+  <nav class="tabs-t" aria-label="Seções"><button class="tabt on" id="mapT">Mapa</button><button class="tabt" id="searchT">Busca</button><button class="tabt" id="guideT">Guia</button></nav>
   <div class="tb r"><button class="tbb" id="themeB"></button><button class="tbb" id="wholeB"></button><button class="tbb" id="btnEdit"></button><button class="tbb" id="sndB"></button><button class="tbb" id="musB"></button></div>
 </header>
 <div id="zones" role="menu"></div>
@@ -2426,13 +2427,13 @@ addEventListener("keydown", e => {
     e.preventDefault(); e.stopImmediatePropagation(); return;
   }
 }, true);
-[["wholeB", "grid", "Mapa inteiro (H)", whole], ["btnEdit", "pencil", "Editar mapa"], ["themeB", "moon", "", togTheme], ["sndB", "vol", "", () => snd.sound()], ["musB", "disc", "", () => snd.music()]].forEach(([id, ic, t, fn]) => { const b = $("#" + id); b.append(svgI(ic, 18)); if (t) b.title = t; if (fn) b.onclick = fn; });
+[["homeB", "home", "Início"], ["wholeB", "grid", "Mapa inteiro (H)", whole], ["btnEdit", "pencil", "Editar mapa"], ["themeB", "moon", "", togTheme], ["sndB", "vol", "", () => snd.sound()], ["musB", "disc", "", () => snd.music()]].forEach(([id, ic, t, fn]) => { const b = $("#" + id); b.append(svgI(ic, 18)); if (t) b.title = t; if (fn) b.onclick = fn; });
 snd.paint(); { const v = ls.get("pd_night", false); setTheme(v === "pink" ? "pink" : v ? "night" : "day"); } addEventListener("load", modeAhead); $("#themeB").addEventListener("pointerenter", () => modeLoad(modeAfter(modeWant))); renderPrompts();
 const clock = () => { $("#clock").textContent = new Date().toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"}); }; clock(); setInterval(clock, 5000);
 if (view.clientWidth && !fitted) { fitted = true; fit(); }
 // volta para o início: escurece rápido e já adianta a página
 (() => {
-  const a = document.querySelector('.tabs-t a[href="index.html"]'); if (!a) return; let hot = false, veil = null;
+  const a = document.querySelector("#homeB"); if (!a) return; let hot = false, veil = null;
   const warm = () => { if (hot) return; hot = true; ["index.html", "assets/fundo-e744fa75.webp", "assets/logo-e1f4f589.webp"].forEach(h => document.head.append(el("link", {rel: "prefetch", href: h}))); };
   ["pointerenter", "touchstart", "focus"].forEach(t => a.addEventListener(t, warm, {passive: true}));
   const clear = () => { if (veil) veil.remove(); veil = null; };
@@ -2473,5 +2474,6 @@ loaded = load(); loaded.then(() => {
   setTimeout(done, 3000);
 })();
 </script>
+<script src="oni.js?v=4" defer></script>
 </body>
 </html>
